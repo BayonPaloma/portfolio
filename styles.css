@@ -247,9 +247,10 @@ nav .cuadrado-redondeado {
   border: 1.5px solid #000000;
 }
 
-#servicios h1 {
+#servicios h2 {
   text-align: center;
   padding-top: 40px;
+  font-size: 32px;
 }
 
 .contenedor-tarjetas {
@@ -347,7 +348,7 @@ nav .cuadrado-redondeado {
   width: 60%;
 }
 
-.encabezado-proyectos h1 {
+.encabezado-proyectos h2 {
   background: linear-gradient(to right, #091b39 30%, #547afe 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -368,10 +369,51 @@ nav .cuadrado-redondeado {
   color: #091b39;
 }
 
+.catalogo-proyectos {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.ventana-proyectos {
+  width: 100%;
+  overflow: hidden;
+}
+
 .contenedor-cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 25px;
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+
+.card-link {
+  flex: 0 0 calc((100% - 50px) / 3);
+  min-width: 0;
+}
+
+.flecha-proyectos {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #547afe;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    transform 0.3s;
+  z-index: 2;
+}
+
+.flecha-proyectos:hover {
+  background: #091b39;
+  transform: scale(1.1);
 }
 
 .card {
@@ -683,7 +725,11 @@ footer.visible {
   }
 }
 
-/*tablet*/
+@media (max-width: 900px) {
+  .card-link {
+    flex-basis: calc((100% - 25px) / 2);
+  }
+}
 
 @media screen and (max-width: 768px) {
   .hero-img {
@@ -880,6 +926,20 @@ footer.visible {
     margin-top: 60px;
   }
 
+  .catalogo-proyectos {
+    gap: 8px;
+  }
+
+  .card-link {
+    flex-basis: 100%;
+  }
+
+  .flecha-proyectos {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+
   .contenedor-tarjetas {
     display: grid;
     grid-template-columns: 1fr;
@@ -903,7 +963,7 @@ footer.visible {
     width: 80%;
   }
 
-  .encabezado-proyectos h1 {
+  .encabezado-proyectos h2 {
     font-size: 50px;
   }
 
